@@ -1,0 +1,26 @@
+[
+  {
+    "id": "3f3dbffb-bdb0-41c9-93fa-942862277ddb",
+    "first": "John",
+    "last": "Smith",
+    "phone": "123-456-7890",
+    "email": "john@example.com",
+    "errors": {}
+  },
+  {
+    "id": "5ae9e713-50a8-4533-831d-59c72b1477fa",
+    "first": "Dana",
+    "last": "Crandith",
+    "phone": "123-456-7890",
+    "email": "dcran@example.com",
+    "errors": {}
+  },
+  {
+    "id": "d2a051ab-dc34-4853-bff6-697a1553b3a1",
+    "first": "Edith",
+    "last": "Neutvaar",
+    "phone": "123-456-7890",
+    "email": "en@example.com",
+    "errors": {}
+  }
+]

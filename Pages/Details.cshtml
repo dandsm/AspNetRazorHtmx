@@ -1,0 +1,26 @@
+@model AspNetHtmxDemo.Models.Contact?
+@{
+    ViewData["Title"] = "Details";
+}
+
+@if(Model == null)
+{
+    <p>Contact not found.</p>
+    <p>
+        <a href="/contacts">Back</a>
+    </p>
+}
+else
+{
+    <h2>@Model.First @Model.Last</h2>
+
+    <div>
+        <div>Phone: @Model.Phone</div>
+        <div>Email: @Model.Email</div>
+    </div>
+
+    <p>
+        <a href="/contacts/@Model.Id/edit">Edit</a>
+        <a href="/contacts">Back</a>
+    </p>
+}

@@ -1,0 +1,49 @@
+@model AspNetHtmxDemo.Models.Contact
+@{
+    ViewData["Title"] = "Create Contact";
+}
+
+<form action="/contacts" method="post">
+    <fieldset>
+        <legend>Contact Values</legend>
+        <div class="table rows">
+            <p>
+                <label for="email">Email</label>
+                <input name="email" id="email" type="text" placeholder="Email" value="@Model.Email">
+                @if (Model.Errors.ContainsKey("email"))
+                {
+                    <span class="error">@Model.Errors["email"]</span>
+                }
+            </p>
+            <p>
+                <label for="first">First Name</label>
+                <input name="first" id="first" type="text" placeholder="First Name" value="@Model.First">
+                @if (Model.Errors.ContainsKey("first"))
+                {
+                    <span class="error">@Model.Errors["first"]</span>
+                }
+            </p>
+            <p>
+                <label for="last">Last Name</label>
+                <input name="last" id="last" type="text" placeholder="Last Name" value="@Model.Last">
+                @if (Model.Errors.ContainsKey("last"))
+                {
+                    <span class="error">@Model.Errors["last"]</span>
+                }
+            </p>
+            <p>
+                <label for="phone">Phone</label>
+                <input name="phone" id="phone" type="text" placeholder="Phone" value="@Model.Phone">
+                @if (Model.Errors.ContainsKey("phone"))
+                {
+                    <span class="error">@Model.Errors["phone"]</span>
+                }
+            </p>
+        </div>
+        <button>Save</button>
+    </fieldset>
+</form>
+
+<p>
+    <a href="/contacts">Back</a>
+</p>
