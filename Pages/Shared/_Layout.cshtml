@@ -7,8 +7,11 @@
     <script type="importmap"></script>
     <link rel=stylesheet href=https://unpkg.com/missing.css@1.3.0>
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.10/dist/htmx.min.js" 
+          integrity="sha384-H5SrcfygHmAuTDZphMHqBJLc3FhssKjG7w/CeCpFReSfwBWDTKpkzPP8c+cLsK+V"
+          crossorigin="anonymous"></script>
 </head>
-<body>
+<body hx-boost="true">
     <header>
         <h1>
             <all-caps>contacts.app</all-caps>

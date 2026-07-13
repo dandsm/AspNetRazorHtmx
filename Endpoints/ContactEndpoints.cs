@@ -6,6 +6,7 @@ namespace AspNetHtmxDemo.Endpoints;
 
 public static class ContactEndpoints
 {
+    private const int ContactsPerPage = 10;
     private const string IndexView = "~/Pages/Index.cshtml";
     private const string CreateView = "~/Pages/Create.cshtml";
     private const string DetailsView = "~/Pages/Details.cshtml";
@@ -21,7 +22,8 @@ public static class ContactEndpoints
         contacts.MapGet("/{id:guid}", GetContact);
         contacts.MapGet("/{id:guid}/edit", GetEditContact);
         contacts.MapPost("/{id:guid}/edit", UpdateContact);
-        contacts.MapPost("/{id:guid}/delete", DeleteContact);
+        contacts.MapDelete("/{id:guid}", DeleteContact);
+        contacts.MapGet("/{id:guid}/email", ValidateEmail);
 
         return endpoints;
     }
@@ -29,13 +31,23 @@ public static class ContactEndpoints
     private static Task GetContacts(
         HttpContext httpContext,
         IRazorViewRenderer renderer,
-        string? q = null)
+        string? q = null,
+        int page = 1)
     {
+        page = Math.Max(page, 1);
+
         var contacts = string.IsNullOrWhiteSpace(q)
             ? Context.Contacts
             : Context.SearchContacts(q);
 
-        return renderer.RenderAsync(httpContext, IndexView, contacts);
+        var pageStart = (page - 1) * ContactsPerPage;
+        var model = new ContactListViewModel(
+            Contacts: contacts.Skip(pageStart).Take(ContactsPerPage).ToList(),
+            Query: q,
+            Page: page,
+            HasNextPage: pageStart + ContactsPerPage < contacts.Count);
+
+        return renderer.RenderAsync(httpContext, IndexView, model);
     }
 
     private static Task GetCreateContact(HttpContext httpContext, IRazorViewRenderer renderer) =>
@@ -130,7 +142,22 @@ public static class ContactEndpoints
 
         Context.Contacts.Remove(contact);
         flashMessages.Set(httpContext, "Contact deleted successfully.");
-        httpContext.Response.Redirect("/contacts");
+        httpContext.Response.StatusCode = StatusCodes.Status303SeeOther;
+        httpContext.Response.Headers.Location = "/contacts";
+    }
+
+    private static async Task<string> ValidateEmail(
+        HttpContext httpContext,
+        IRazorViewRenderer renderer,
+        Guid id,
+        string email)
+    {
+        var existingContact = FindContact(id);
+        var contact = new Contact { Id = id.ToString(), Email = email };
+
+        Validate(contact, existingContact is null ? null : Guid.Parse(existingContact.Id));
+
+        return contact.Errors.ContainsKey("email") ? contact.Errors["email"] : string.Empty;
     }
 
     private static Contact CreateContactFrom(IFormCollection form, Guid? id = null) => new()

@@ -3,41 +3,31 @@
     ViewData["Title"] = "Create Contact";
 }
 
+
 <form action="/contacts" method="post">
     <fieldset>
         <legend>Contact Values</legend>
         <div class="table rows">
-            <p>
+            <<p>
                 <label for="email">Email</label>
-                <input name="email" id="email" type="text" placeholder="Email" value="@Model.Email">
-                @if (Model.Errors.ContainsKey("email"))
-                {
-                    <span class="error">@Model.Errors["email"]</span>
-                }
+                <input name="email" id="email" type="email" hx-get="/contacts/@Model.Id/email" hx-target="next .error"
+                       hx-trigger="change, keyup delay:200ms changed" placeholder="Email" value="@Model.Email">
+                <span class="error">@Model.Errors.GetValueOrDefault("email")</span>
             </p>
             <p>
                 <label for="first">First Name</label>
                 <input name="first" id="first" type="text" placeholder="First Name" value="@Model.First">
-                @if (Model.Errors.ContainsKey("first"))
-                {
-                    <span class="error">@Model.Errors["first"]</span>
-                }
+                <span class="error">@Model.Errors.GetValueOrDefault("first")</span>
             </p>
             <p>
                 <label for="last">Last Name</label>
                 <input name="last" id="last" type="text" placeholder="Last Name" value="@Model.Last">
-                @if (Model.Errors.ContainsKey("last"))
-                {
-                    <span class="error">@Model.Errors["last"]</span>
-                }
+                <span class="error">@Model.Errors.GetValueOrDefault("last")</span>
             </p>
             <p>
                 <label for="phone">Phone</label>
                 <input name="phone" id="phone" type="text" placeholder="Phone" value="@Model.Phone">
-                @if (Model.Errors.ContainsKey("phone"))
-                {
-                    <span class="error">@Model.Errors["phone"]</span>
-                }
+                <span class="error">@Model.Errors.GetValueOrDefault("phone")</span>
             </p>
         </div>
         <button>Save</button>

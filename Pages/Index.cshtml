@@ -1,4 +1,4 @@
-@model List<AspNetHtmxDemo.Models.Contact>
+@model AspNetHtmxDemo.Models.ContactListViewModel
 @{
     ViewData["Title"] = "Contacts";
 }
@@ -6,7 +6,7 @@
 <form action="/contacts" method="get" class="tool-bar">
     <label for="search">Search Term</label>
     <input id="search" type="search" name="q"
-        value="@Context.Request.Query["q"]" />
+        value="@Model.Query" />
     <input type="submit" value="Search" />
 </form>
 
@@ -21,7 +21,7 @@
         </tr>
     </thead>
     <tbody>
-        @foreach (var contact in Model)
+        @foreach (var contact in Model.Contacts)
         {
             <tr>
                 <td>@contact.First</td>
@@ -34,8 +34,49 @@
                 </td>
             </tr>
         }
+
+        @* Infinite Scrolling *@
+        @if(Model.HasNextPage)
+        {
+            <tr>
+                <td colspan="5" style="text-align: center">
+                    <span hx-target="closest tr"
+                            hx-trigger="revealed"
+                            hx-swap="outerHTML"
+                            hx-select="tbody > tr"
+                            hx-get="/contacts?page=@(Model.Page + 1)@(!string.IsNullOrWhiteSpace(Model.Query) ? $"&q={Uri.EscapeDataString(Model.Query)}" : string.Empty)">Loading More...</span>
+                </td>
+            </tr>
+        }
+
+        @* Click Loading *@
+        @* @if(Model.HasNextPage)
+        {
+            <tr>
+                <td colspan="5" style="text-align: center">
+                    <button hx-get="/contacts?page=@(Model.Page + 1)@(!string.IsNullOrWhiteSpace(Model.Query) ? $"&q={Uri.EscapeDataString(Model.Query)}" : string.Empty)"
+                            hx-target="closest tr"
+                            hx-swap="outerHTML"
+                            hx-select="tbody > tr">
+                        Load More
+                    </button>
+                </td>
+            </tr>
+        } *@
     </tbody>
 </table>
+
+@* Pagination *@
+@* <nav aria-label="Contact pages">
+    @if (Model.Page > 1)
+    {
+        <a href="/contacts?page=@(Model.Page - 1)@(!string.IsNullOrWhiteSpace(Model.Query) ? $"&q={Uri.EscapeDataString(Model.Query)}" : string.Empty)">Previous</a>
+    }
+    @if (Model.HasNextPage)
+    {
+        <a href="/contacts?page=@(Model.Page + 1)@(!string.IsNullOrWhiteSpace(Model.Query) ? $"&q={Uri.EscapeDataString(Model.Query)}" : string.Empty)">Next</a>
+    }
+</nav> *@
 
 <p>
     <a href="/contacts/create">Add Contact</a>
